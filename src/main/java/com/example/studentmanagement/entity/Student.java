@@ -11,7 +11,7 @@ import java.time.LocalDate;
 @AllArgsConstructor
 @Data
 @Entity
-@Table(name = "students", uniqueConstraints = {@UniqueConstraint(name = "uk_student_email", columnNames = "email")})
+@Table(name = "students")
 public class Student {
 
     @Id
@@ -38,4 +38,8 @@ public class Student {
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER, orphanRemoval = true)
     @JoinColumn(name = "address_id")
     private Address address;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "department_id")
+    private Department department;
 }

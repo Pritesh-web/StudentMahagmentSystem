@@ -5,35 +5,43 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Size;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
 
-public record StudentRequest(
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+public class StudentRequest {
 
-        @NotBlank(message = "First name is required")
-        @Size(max = 100)
-        String firstName,
+    @NotBlank(message = "First name is required")
+    @Size(max = 100)
+    private String firstName;
 
-        @NotBlank(message = "Last name is required")
-        @Size(max = 100)
-        String lastName,
+    @NotBlank(message = "Last name is required")
+    @Size(max = 100)
+    private String lastName;
 
-        @NotBlank(message = "Email is required")
-        @Email(message = "Email must be valid")
-        @Size(max = 150)
-        String email,
+    @NotBlank(message = "Email is required")
+    @Email(message = "Email must be valid")
+    @Size(max = 150)
+    private String email;
 
-        @Size(max = 30)
-        String phone,
+    @Size(max = 30)
+    private String phone;
 
-        @Size(max = 100)
-        String course,
+    @Size(max = 100)
+    private String course;
 
-        @PastOrPresent(message = "Date of birth cannot be in the future")
-        LocalDate dateOfBirth,
+    @PastOrPresent(message = "Date of birth cannot be in the future")
+    private LocalDate dateOfBirth;
 
-        @Valid
-        AddressRequest address
+    @Valid
+    private AddressRequest address;
 
-) {
+    private Long departmentId;
 }
