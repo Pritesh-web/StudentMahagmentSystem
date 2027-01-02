@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Getter
 @Setter
@@ -34,9 +35,6 @@ public class StudentRequest {
     @Size(max = 30)
     private String phone;
 
-    @Size(max = 100)
-    private String course;
-
     @PastOrPresent(message = "Date of birth cannot be in the future")
     private LocalDate dateOfBirth;
 
@@ -44,4 +42,6 @@ public class StudentRequest {
     private AddressRequest address;
 
     private Long departmentId;
+
+    private List<Long> courseId;
 }
