@@ -29,9 +29,7 @@ public class StudentServiceImpl implements StudentService {
     private final DepartmentRepository departmentRepository;
     private final CourseRepository courseRepository;
 
-    public StudentServiceImpl(StudentRepository studentRepository,
-                              DepartmentRepository departmentRepository,
-                              CourseRepository courseRepository) {
+    public StudentServiceImpl(StudentRepository studentRepository, DepartmentRepository departmentRepository, CourseRepository courseRepository) {
         this.studentRepository = studentRepository;
         this.departmentRepository = departmentRepository;
         this.courseRepository = courseRepository;
@@ -124,17 +122,23 @@ public class StudentServiceImpl implements StudentService {
         studentRepository.delete(student);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public StudentResponse getByEmail(String email) {
+        String normalizedEmail = email.trim().toLowerCase();
+        Student student = studentRepository.findByEmail(normalizedEmail).orElseThrow(() -> new ResourceNotFoundException("Student not found with email: " + normalizedEmail));
+        return StudentResponse.from(student);
+    }
+
     private Student findStudent(Long id) {
-        return studentRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Student not found with id: " + id));
+        return studentRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Student not found with id: " + id));
     }
 
     private Department findDepartment(Long departmentId) {
         if (departmentId == null) {
             throw new ResourceNotFoundException("Department id must not be null");
         }
-        return departmentRepository.findById(departmentId)
-                .orElseThrow(() -> new ResourceNotFoundException("Department not found with id: " + departmentId));
+        return departmentRepository.findById(departmentId).orElseThrow(() -> new ResourceNotFoundException("Department not found with id: " + departmentId));
     }
 
     private List<Course> resolveCourses(List<Long> courseIds) {
@@ -147,9 +151,7 @@ public class StudentServiceImpl implements StudentService {
 
         if (found.size() != uniqueIds.size()) {
             Set<Long> foundIds = found.stream().map(Course::getId).collect(Collectors.toSet());
-            List<Long> missing = uniqueIds.stream()
-                    .filter(cid -> !foundIds.contains(cid))
-                    .toList();
+            List<Long> missing = uniqueIds.stream().filter(cid -> !foundIds.contains(cid)).toList();
             throw new ResourceNotFoundException("Course(s) not found with id(s): " + missing);
         }
 

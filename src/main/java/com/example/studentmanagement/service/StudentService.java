@@ -16,4 +16,6 @@ public interface StudentService {
     StudentResponse updateStudent(Long id, StudentRequest request);
 
     void deleteStudent(Long id);
+
+    StudentResponse getByEmail(String email);
 }

@@ -36,8 +36,7 @@ public class StudentController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<StudentResponse> updateStudent(
-            @PathVariable Long id, @Valid @RequestBody StudentRequest request) {
+    public ResponseEntity<StudentResponse> updateStudent(@PathVariable Long id, @Valid @RequestBody StudentRequest request) {
         return ResponseEntity.ok(studentService.updateStudent(id, request));
     }
 
@@ -45,5 +44,10 @@ public class StudentController {
     public ResponseEntity<Void> deleteStudent(@PathVariable Long id) {
         studentService.deleteStudent(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/data")
+    public ResponseEntity<StudentResponse> getByEmail(@RequestParam String email) {
+        return ResponseEntity.ok(studentService.getByEmail(email));
     }
 }
